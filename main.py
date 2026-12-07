@@ -1,4 +1,5 @@
 import tokenizer as tokenizer
+import parser as parser
 
 # def print_Tokens(tokens)
 
@@ -15,24 +16,24 @@ import operator
 sortedTokens = sorted(tokens, key=operator.attrgetter("line", "col"))
 # print_Tokens(sortedTokens)
 
-print("==========================================================================================================================")
+# print("==========================================================================================================================")
 
-print(f"{'TYPE':<15} {'VALUE':<20} {'LINE':<10} {'COLUMN':<10}")
-print("==========================================================================================================================")
-
-
-for token in tokens:
-    print(
-        f"{token.type:<15} "
-        f"{token.value:<20} "
-        f"{token.line:<10} "
-        f"{token.col + 1:<10} "
-    )
-print("==========================================================================================================================")
-print(f"Total Tokens: {len(tokens)}\n")
+# print(f"{'TYPE':<15} {'VALUE':<20} {'LINE':<10} {'COLUMN':<10}")
+# print("==========================================================================================================================")
 
 
-# tree = parser.parse(sortedTokens);
+# for token in tokens:
+#     print(
+#         f"{token.type:<15} "
+#         f"{token.value:<20} "
+#         f"{token.line:<10} "
+#         f"{token.col + 1:<10} "
+#     )
+# print("==========================================================================================================================")
+# print(f"Total Tokens: {len(tokens)}\n")
+
+
+tree = parser.parse(sortedTokens);
 
 # for token in tokens:
 #     print(token.type, token.value, "Line:", token.line, "Col:", token.col)
