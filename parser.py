@@ -23,6 +23,10 @@ class Parser:
     # Operand =  ID | NUM
     # OP =  + | - | * | / | == | != | < | > | <= | >=
 
+
+    # INTEGER x = 10
+    # Token = (Keyword, )
+
     def __init__(self, tokens):
         self.tokens = tokens
         self.index = 0
@@ -100,7 +104,18 @@ class Parser:
 
     def declaration(self):
         # TODO: INTEGER ID = Expression;
-        raise NotImplementedError('declaration')
+        keyword = self.expect("INTEGER")
+        Identifier = self.expect("ID")
+        self.expect("=")
+        exp =self.expr()
+        self.expect(';')
+
+        return{
+            'node_type': 'Declaration',
+            'keyword': keyword,
+            'ID': Identifier,
+            'Expression': exp
+        }
 
     def assign(self):
         # TODO: ID = Expression;
@@ -126,10 +141,14 @@ class Parser:
 
     def expr(self):
         # TODO: Operand { OP Operand }
+        
         raise NotImplementedError('expr')
 
     def operand(self):
         # TODO: ID | NUM
+        kind = self.current_kind()
+        if kind in ('ID', 'NUM'):
+            return kind
         raise NotImplementedError('operand')
 
 
