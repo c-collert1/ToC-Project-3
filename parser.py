@@ -27,6 +27,8 @@ class Parser:
     # INTEGER x = 10
     # Token = (Keyword, )
 
+    OPERATORS = { '+', '-', '*', '/', '==', '!=', '<', '>', '<=', '>='}
+
     def __init__(self, tokens):
         self.tokens = tokens
         self.index = 0
@@ -107,7 +109,7 @@ class Parser:
         keyword = self.expect("INTEGER")
         Identifier = self.expect("ID")
         self.expect("=")
-        exp =self.expr()
+        exp = self.expr()
         self.expect(';')
 
         return{
@@ -119,19 +121,53 @@ class Parser:
 
     def assign(self):
         # TODO: ID = Expression;
-        raise NotImplementedError('assign')
+        identifier = self.expect("ID")
+        self.expect("=")
+        expr = self.expr()
+        self.expect(';')
+
+        return{
+            'node_type': 'assignment',
+            'ID': identifier,
+            'expression': expr
+        }
+
 
     def print_statement(self):
         # TODO: PRINT(Expression);
-        raise NotImplementedError('print_statement')
+        self.expect("PRINT")
+        self.expect("(")
+        expr = self.expr()
+        self.expect(")")
+        self.expect(";")
+
+        return expr
 
     def if_statement(self):
         # TODO: IF(Expression) Block ElseStatement
-        raise NotImplementedError('if_statement')
+        self.expect("IF")
+        self.expect("(")
+        expr = self.expr()
+        self.expect(")")
+        block = self.block()
+
+        if self.current_kind() == "ELSE":
+            elsestatement = self.else_statement()
+
+        return{
+            'node_type': 'ifstatement',
+            'expression': expr,
+            'block': block,
+            'elsestatement': elsestatement
+        }
+
 
     def else_statement(self):
         # TODO: ELSE Block
-        raise NotImplementedError('else_statement')
+        self.expect("ELSE")
+        block = self.block()
+
+        return block
 
     def block(self):
         self.expect('{')
@@ -141,15 +177,39 @@ class Parser:
 
     def expr(self):
         # TODO: Operand { OP Operand }
-        
-        raise NotImplementedError('expr')
+        left = self.operand()
+
+        # Keeps repeating in case there are more OP and Operands
+        while self.current_kind() in self.OPERATORS:
+            operator = self.op()
+            right = self.operand()
+
+            left = {
+                'node_type': 'expression',
+                'left': left,
+                'operator': operator,
+                'right': right
+            }
+
+        return left
 
     def operand(self):
         # TODO: ID | NUM
         kind = self.current_kind()
         if kind in ('ID', 'NUM'):
-            return kind
-        raise NotImplementedError('operand')
+            return self.expect(kind)
+        raise Exception(f'Expected operand at {self.position()}')
+
+    def op(self):
+        # TODO: + | - | * | / | == | != | < | > | <= | >=
+
+        kind = self.current_kind()
+
+        # Checks to see if it is an operator from the operator list then returns
+        if kind in self.OPERATORS:
+            return self.expect(kind)
+
+        raise Exception(f'Expected operator at {self.position()}')
 
 
 def parse(tokens):
