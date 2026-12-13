@@ -52,7 +52,7 @@ if __name__ == "__main__":
     if args:
         choice = args[0]
     else:
-        print("Enter test file number (1-21):")
+        print("Enter test file number (1-19):")
         choice = input()
 
     if choice.isdigit():
