@@ -89,9 +89,10 @@ def find_errors(code, line_tokens, line_num):
 
     leftover = "".join(chars)
 
-    print("----- leftover -----")
-    print(leftover.split());
-    print("----- end of leftover -----")
+    # COMMENTED CAUSE IDK IF WE NEED AND MADE OUTPUT A LOT TO READ
+    #print("----- leftover -----")
+    #print(leftover.split());
+    #print("----- end of leftover -----")
 
     for bad in leftover.split():
         if re.fullmatch(r"\d[\w.]*|\.\d+", bad):

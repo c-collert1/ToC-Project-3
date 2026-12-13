@@ -35,7 +35,7 @@ sortedTokens = sorted(tokens, key=operator.attrgetter("line", "col"))
 
 tree = parser.parse(sortedTokens);
 
-# for token in tokens:
-#     print(token.type, token.value, "Line:", token.line, "Col:", token.col)
+#for token in sortedTokens:
+#    print(token.type, token.value, "Line:", token.line, "Col:", token.col)
 
     

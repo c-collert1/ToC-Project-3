@@ -1,3 +1,5 @@
+from pprint import pprint
+
 # how this works
 #
 #   1. main.py gives us a sorted list of tokens
@@ -73,6 +75,10 @@ class Parser:
             ast = self.statement_list()
             self.expect('END')
             print(f'\n{ast}\n\n{True}')
+
+            print("\nAST:")
+            pprint(ast, indent=4, sort_dicts=False)
+
             return ast
         except BaseException as err:
             print(f'\n{err}')
@@ -134,14 +140,15 @@ class Parser:
 
 
     def print_statement(self):
-        # TODO: PRINT(Expression);
+        # TODO: PRINT Expression;
         self.expect("PRINT")
-        self.expect("(")
         expr = self.expr()
-        self.expect(")")
         self.expect(";")
 
-        return expr
+        return{
+            'node_type': 'printstatement',
+            'expression': expr
+        }
 
     def if_statement(self):
         # TODO: IF(Expression) Block ElseStatement
@@ -151,9 +158,11 @@ class Parser:
         self.expect(")")
         block = self.block()
 
+        elsestatement = None
+
         if self.current_kind() == "ELSE":
             elsestatement = self.else_statement()
-
+        
         return{
             'node_type': 'ifstatement',
             'expression': expr,
@@ -167,7 +176,10 @@ class Parser:
         self.expect("ELSE")
         block = self.block()
 
-        return block
+        return{
+            'node_type': 'elsestatement',
+            'block': block
+        }
 
     def block(self):
         self.expect('{')
@@ -198,6 +210,13 @@ class Parser:
         kind = self.current_kind()
         if kind in ('ID', 'NUM'):
             return self.expect(kind)
+
+        if kind == '(':
+            self.expect('(')
+            expr = self.expr()
+            self.expect(')')
+            return expr
+        
         raise Exception(f'Expected operand at {self.position()}')
 
     def op(self):
