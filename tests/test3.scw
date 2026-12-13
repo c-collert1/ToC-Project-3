@@ -1,0 +1,9 @@
+// PURPOSE: Spec Example B: IF condition true takes the IF block (expected 6)
+// EXIT: 0
+INTEGER count = 0;
+INTEGER total = 6;
+IF (total == 6) {
+    PRINT total;
+} ELSE {
+    PRINT 0;
+}

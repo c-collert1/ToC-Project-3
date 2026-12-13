@@ -1,0 +1,3 @@
+// PURPOSE: Syntax failure: unmatched parenthesis
+// EXIT: 2
+PRINT (1 + 2;

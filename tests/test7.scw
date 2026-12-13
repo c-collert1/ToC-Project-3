@@ -1,0 +1,15 @@
+// PURPOSE: Control flow: nested IF, assignment inside blocks, global scope after a block
+// EXIT: 0
+INTEGER a = 1;
+IF (a == 1) {
+    INTEGER b = 10;
+    IF (b > 5) {
+        a = a + b;
+    } ELSE {
+        a = 0;
+    }
+} ELSE {
+    INTEGER c = 99;
+}
+PRINT a;
+PRINT b;

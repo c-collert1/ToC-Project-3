@@ -1,0 +1,8 @@
+// PURPOSE: Arithmetic: precedence, left associativity, nested parentheses
+// EXIT: 0
+PRINT 2 + 3 * 4;
+PRINT 10 - 4 - 3;
+PRINT 100 / 10 / 5;
+PRINT (2 + 3) * 4;
+PRINT ((1 + 2) * (3 + 4)) - 1;
+PRINT 2 * (3 + (4 * (5 - 1)));

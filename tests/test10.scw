@@ -1,0 +1,4 @@
+// PURPOSE: Syntax failure: missing semicolon
+// EXIT: 2
+INTEGER x = 1
+PRINT x;

@@ -1,0 +1,3 @@
+Lexical Error (Line 3): illegal number format '3.5'
+Lexical Error (Line 4): illegal number format '12abc'
+Lexical Error: 2 lexical error(s) found, program not executed

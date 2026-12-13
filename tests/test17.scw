@@ -1,0 +1,4 @@
+// PURPOSE: Boundary: program with zero statements (only comments, incl. commented-out bad code)
+// EXIT: 0
+// nothing to execute here
+// PRINT @ 3 +;

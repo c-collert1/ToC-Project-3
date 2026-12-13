@@ -1,3 +1,5 @@
+from errors import SCWRuntimeError
+
 class Interpreter:
     def __init__(self, ast):
         self.ast = ast
@@ -7,8 +9,9 @@ class Interpreter:
         for statement in self.ast:
             self.execute(statement)
 
-        # FOR DEBUGGING: PRINTS VARIBLE TABLE
-        print("Variables:", self.variables)
+    def where(self, node):
+        line, col = node['position']
+        return f"(Line: {line}, Pos: {col})"
 
     # Executes code based on the type of node it is
     def execute(self, node):
@@ -17,22 +20,94 @@ class Interpreter:
         # If the node type is a declaration, add the variable and value to the table
         if node_type == 'Declaration':
             variable_name = node['ID']['value']
-            value = self.evaluate(node['Expression'])
 
+            if variable_name in self.variables:
+                raise SCWRuntimeError(
+                    f"Error at {self.where(node['ID'])} "
+                    f"variable '{variable_name}' is already declared"
+                )
+            
+            value = self.evaluate(node['Expression'])
             self.variables[variable_name] = value
+
         elif node_type == 'assignment':
-            pass
+            variable_name = node['ID']['value']
+
+            if variable_name not in self.variables:
+                raise SCWRuntimeError(
+                    f"Error at {self.where(node['ID'])} "
+                    f"variable '{variable_name}' is assigned before it is declared"
+                )
+
+            self.variables[variable_name] = self.evaluate(node['expression'])
+
         elif node_type == 'printstatement':
-            pass
+            print(self.evaluate(node['expression']))
+
         elif node_type == 'ifstatement':
-            pass
+            if self.evaluate(node['expression']):
+                block = node['block']
+            elif node['elsestatement'] is not None:
+                block = node['elsestatement']['block']
+            else:
+                block = []
+
+            for statement in block:
+                self.execute(statement)
+        else:
+            raise SCWRuntimeError(f"unkown statement")
 
     # Evaluates numbers variables and expressions
     def evaluate(self, node):
-        # Evaluates the integer to a python integer
-        # needs .get('type') because not all nodes have a 'type' field some have 'node_type'
+        if node.get('node_type') == 'expression':
+            left = self.evaluate(node['left'])
+            right = self.evaluate(node['right'])
+            operator = node['operator']['value']
+
+            if operator == '+':
+                return left + right
+            if operator == '-':
+                return left - right
+            if operator == '*':
+                return left * right
+            if operator == '/':
+                if right == 0:
+                    raise SCWRuntimeError(
+                        f"Error at {self.where(node['operator'])} division by zero"
+                    )
+                quotient = abs(left) // abs(right)
+                if (left < 0) != (right < 0):
+                    quotient = -quotient
+                return quotient
+
+            if operator == '==':
+                return left == right
+            if operator == '!=':
+                return left != right
+            if operator == '<':
+                return left < right
+            if operator == '>':
+                return left > right
+            if operator == '<=':
+                return left <= right
+            if operator == '>=':
+                return left >= right
+
         if node.get('type') == 'INTEGER':
             return int(node['value'])
+
+        # look variable up in the symbol table
+        if node.get('type') == 'IDENTIFIER':
+            name = node['value']
+            if name not in self.variables:
+                raise SCWRuntimeError(
+                    f"Error at {self.where(node)} "
+                    f"variable '{name}' is used before it is declared"
+                )
+            return self.variables[name]
+
+        raise SCWRuntimeError(f"Internal error: cannot evaluate node {node}")
+    
         
 
 def interpret(ast):

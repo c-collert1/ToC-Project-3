@@ -1,8 +1,6 @@
-INTEGER count = 0;
-INTEGER total = 6;
-IF (total == 6) {
-PRINT total;
-} ELSE {
-PRINT 0;
-}
-// Expected output: 6
+// PURPOSE: Spec Example A: precedence with parentheses (expected 13)
+// EXIT: 0
+INTEGER x = 4;
+INTEGER y = 2;
+INTEGER answer = x + 3 * (y + 1);
+PRINT answer;

@@ -1,0 +1,5 @@
+// PURPOSE: Boundary: implementation limit - Python ints are unbounded, so no overflow
+// EXIT: 0
+INTEGER big = 100000000000;
+PRINT big * big;
+PRINT big + 1;

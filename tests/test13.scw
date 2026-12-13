@@ -1,0 +1,5 @@
+// PURPOSE: Runtime failure: reading an undeclared variable (earlier output still appears)
+// EXIT: 3
+INTEGER x = 1;
+PRINT x;
+PRINT y;

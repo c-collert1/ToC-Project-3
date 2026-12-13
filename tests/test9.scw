@@ -1,0 +1,5 @@
+// PURPOSE: Lexical failure: malformed numbers (3.5 and 12abc), all errors reported
+// EXIT: 1
+INTEGER a = 3.5;
+INTEGER b = 12abc;
+PRINT a;

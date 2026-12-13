@@ -1,0 +1,4 @@
+// PURPOSE: Runtime failure: redeclaring an existing variable
+// EXIT: 3
+INTEGER x = 1;
+INTEGER x = 2;

@@ -1,5 +1,10 @@
-INTEGER x = 4;
-INTEGER y = 2;
-INTEGER answer = x + 3 * (y + 1);
-PRINT answer;
-// Expected output: 13
+// PURPOSE: Basic execution: declarations, assignment, PRINT, comments, multiple statements
+// EXIT: 0
+INTEGER a = 5;   // inline comment is ignored
+INTEGER b = a + 5;
+PRINT a;
+PRINT b;
+a = b + 5;
+PRINT a;
+a = a * 2 + 12;
+PRINT a;

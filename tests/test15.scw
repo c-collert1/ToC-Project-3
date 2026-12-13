@@ -1,0 +1,4 @@
+// PURPOSE: Runtime failure: assigning to a variable that was never declared
+// EXIT: 3
+INTEGER x = 1;
+y = 2;

@@ -1,0 +1,5 @@
+// PURPOSE: Lexical failure: unknown character '@'
+// EXIT: 1
+INTEGER x = 5;
+INTEGER y = x @ 2;
+PRINT y;

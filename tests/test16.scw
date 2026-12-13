@@ -1,0 +1,5 @@
+// PURPOSE: Runtime failure: division by zero (first division is fine)
+// EXIT: 3
+PRINT 10 / 2;
+INTEGER z = 0;
+PRINT 10 / z;

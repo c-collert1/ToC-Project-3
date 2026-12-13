@@ -1,0 +1,2 @@
+1
+Semantic/Runtime Error: Error at (Line: 5, Pos: 7) variable 'y' is used before it is declared

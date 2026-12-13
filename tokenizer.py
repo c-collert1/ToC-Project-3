@@ -1,10 +1,10 @@
 import re
 from lexerToken import Token
+from errors import LexicalError
 
 KEYWORDS = ["INTEGER", "PRINT", "IF", "ELSE"]
 OPERATORS = [">=", "<=", "==", "!=", ">", "<", "+", "-", "*", "/", "="]
 SYMBOLS = ["(", ")", "{", "}", ";"]
-
 
 def remove_comments(input):
     return re.sub(r"//.*", "", input)
@@ -126,6 +126,9 @@ def tokenize_file(file_path):
             tokens.extend(line_tokens)
 
             line_num += 1
+
+    if total_errors > 0:
+        raise LexicalError(f"{total_errors} lexical error(s) found")
 
     tokens.append(Token("END", "", line_num, 0))
     return tokens

@@ -1,0 +1,11 @@
+// PURPOSE: Control flow: IF true, ELSE (false), and all six comparison operators
+// EXIT: 0
+INTEGER x = 5;
+INTEGER y = 7;
+IF (x == 5) { PRINT 1; } ELSE { PRINT 0; }
+IF (x == y) { PRINT 1; } ELSE { PRINT 0; }
+IF (x != y) { PRINT 1; } ELSE { PRINT 0; }
+IF (x < y)  { PRINT 1; } ELSE { PRINT 0; }
+IF (x > y)  { PRINT 1; } ELSE { PRINT 0; }
+IF (x <= 5) { PRINT 1; } ELSE { PRINT 0; }
+IF (y >= 8) { PRINT 1; } ELSE { PRINT 0; }
