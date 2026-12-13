@@ -1,5 +1,6 @@
 import tokenizer as tokenizer
 import parser as parser
+import interpreter as interpreter
 
 # def print_Tokens(tokens)
 
@@ -34,6 +35,8 @@ sortedTokens = sorted(tokens, key=operator.attrgetter("line", "col"))
 
 
 tree = parser.parse(sortedTokens);
+
+interpreter.interpret(tree)
 
 #for token in sortedTokens:
 #    print(token.type, token.value, "Line:", token.line, "Col:", token.col)
